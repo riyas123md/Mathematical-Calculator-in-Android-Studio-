@@ -35,6 +35,197 @@ Java event-handling methods are used to perform the selected mathematical operat
 12.	Enter two numbers and select the required arithmetic operation.
 13.	Verify the displayed result.
 
+# PROGRAM
+## PROGRAM
+
+### activity_main.xml
+
+```xml
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Mathematical Calculator"
+            android:textSize="25sp"
+            android:textStyle="bold"
+            android:gravity="center"
+            android:padding="12dp" />
+
+        <EditText
+            android:id="@+id/number1"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Enter first number"
+            android:inputType="numberDecimal|numberSigned" />
+
+        <EditText
+            android:id="@+id/number2"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Enter second number"
+            android:inputType="numberDecimal|numberSigned" />
+
+        <TextView
+            android:id="@+id/result"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Result: "
+            android:textSize="22sp"
+            android:padding="16dp" />
+
+        <Button
+            android:id="@+id/add"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Addition (+)" />
+
+        <Button
+            android:id="@+id/subtract"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Subtraction (-)" />
+
+        <Button
+            android:id="@+id/multiply"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Multiplication (×)" />
+
+        <Button
+            android:id="@+id/divide"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Division (÷)" />
+
+        <Button
+            android:id="@+id/square"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Square of First Number" />
+
+        <Button
+            android:id="@+id/squareRoot"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Square Root of First Number" />
+
+        <Button
+            android:id="@+id/percentage"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Percentage (First % of Second)" />
+
+    </LinearLayout>
+</ScrollView>
+```
+
+### MainActivity.kt
+
+```kotlin
+package com.example.oopsexp1
+
+import android.os.Bundle
+import android.widget.Button
+import android.widget.EditText
+import android.widget.TextView
+import androidx.appcompat.app.AppCompatActivity
+import kotlin.math.sqrt
+
+class MainActivity : AppCompatActivity() {
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_main)
+
+        val number1 = findViewById<EditText>(R.id.number1)
+        val number2 = findViewById<EditText>(R.id.number2)
+        val result = findViewById<TextView>(R.id.result)
+
+        fun calculate(operation: String) {
+
+            val a = number1.text.toString().toDoubleOrNull()
+            val b = number2.text.toString().toDoubleOrNull()
+
+            if (a == null) {
+                result.text = "Enter first number"
+                return
+            }
+
+            if (operation != "square" &&
+                operation != "sqrt" && b == null) {
+                result.text = "Enter second number"
+                return
+            }
+
+            val answer = when (operation) {
+
+                "add" -> a + b!!
+
+                "subtract" -> a - b!!
+
+                "multiply" -> a * b!!
+
+                "divide" -> {
+                    if (b == 0.0) {
+                        result.text = "Cannot divide by zero"
+                        return
+                    }
+                    a / b!!
+                }
+
+                "square" -> a * a
+
+                "sqrt" -> {
+                    if (a < 0) {
+                        result.text = "Enter a positive number"
+                        return
+                    }
+                    sqrt(a)
+                }
+
+                "percentage" -> (a * b!!) / 100
+
+                else -> 0.0
+            }
+
+            result.text = "Result: $answer"
+        }
+
+        findViewById<Button>(R.id.add)
+            .setOnClickListener { calculate("add") }
+
+        findViewById<Button>(R.id.subtract)
+            .setOnClickListener { calculate("subtract") }
+
+        findViewById<Button>(R.id.multiply)
+            .setOnClickListener { calculate("multiply") }
+
+        findViewById<Button>(R.id.divide)
+            .setOnClickListener { calculate("divide") }
+
+        findViewById<Button>(R.id.square)
+            .setOnClickListener { calculate("square") }
+
+        findViewById<Button>(R.id.squareRoot)
+            .setOnClickListener { calculate("sqrt") }
+
+        findViewById<Button>(R.id.percentage)
+            .setOnClickListener { calculate("percentage") }
+    }
+}
+```
+
 # ALGORITHM
 1.	Start the application.
 2.	Initialize the user interface components.
@@ -48,6 +239,8 @@ Java event-handling methods are used to perform the selected mathematical operat
 10.	Stop.
 
 # EXPECTED OUTPUT
+<img width="1915" height="1075" alt="image" src="https://github.com/user-attachments/assets/8ea2fa92-ca23-4074-a589-aebf84496bfd" />
+
 
 # APPLICATION FEATURES
 •	Simple and user-friendly interface.
